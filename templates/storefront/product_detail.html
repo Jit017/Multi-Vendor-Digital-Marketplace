@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ product.title }}{% endblock %}
+{% block content %}
+<article class="product-detail">
+  <div class="gallery">
+    {% if product.preview_image %}
+      <img src="{{ product.preview_image.url }}" alt="{{ product.title }}">
+    {% endif %}
+  </div>
+  <div>
+    <h1>{{ product.title }}</h1>
+    <p class="price">${{ product.price }}</p>
+    <p class="meta">Sold {{ product.sales_count }} · Rating {{ product.rating_average }} ({{ product.rating_count }})</p>
+    <p><a href="{% url 'vendor_store' product.vendor_id %}">Store: {{ product.vendor.username }}</a></p>
+    <div class="description">{{ product.description|linebreaks }}</div>
+    {% if product.sample_file %}
+      <p><a href="{{ product.sample_file.url }}" download>Download sample</a></p>
+    {% endif %}
+    {% if user.is_authenticated %}
+      <button type="button" class="btn primary" data-add-cart="{{ product.id }}">Add to cart</button>
+    {% else %}
+      <p><a href="{% url 'login' %}">Login</a> to purchase.</p>
+    {% endif %}
+  </div>
+</article>
+<section class="reviews">
+  <h2>Reviews</h2>
+  <div id="reviews"></div>
+  {% if user.is_authenticated %}
+    <form id="review-form" class="form-card">
+      {% csrf_token %}
+      <label>Rating (1–5)<input type="number" name="rating" min="1" max="5" required></label>
+      <label>Comment<textarea name="comment" rows="3"></textarea></label>
+      <button type="submit">Submit review</button>
+    </form>
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/marketplace.js' %}"></script>
+<script>
+  initProductDetail("{{ product.slug }}", document.getElementById('reviews'), document.getElementById('review-form'));
+  document.querySelectorAll('[data-add-cart]').forEach(btn => {
+    btn.addEventListener('click', () => addToCart(btn.dataset.addCart));
+  });
+</script>
+{% endblock %}

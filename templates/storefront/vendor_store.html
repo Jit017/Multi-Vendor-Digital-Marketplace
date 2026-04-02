@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ vendor.username }} · Store{% endblock %}
+{% block content %}
+<h1>{{ vendor.username }}</h1>
+<div class="product-grid">
+  {% for p in products %}
+    <article class="product-card">
+      {% if p.preview_image %}
+        <img src="{{ p.preview_image.url }}" alt="">
+      {% endif %}
+      <h3><a href="{% url 'product_detail' p.slug %}">{{ p.title }}</a></h3>
+      <p class="price">${{ p.price }}</p>
+    </article>
+  {% empty %}
+    <p>No published products.</p>
+  {% endfor %}
+</div>
+{% endblock %}

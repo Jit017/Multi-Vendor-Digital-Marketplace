@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Platform stats{% endblock %}
+{% block content %}
+<h1>Platform overview</h1>
+<p>Use Django Admin to <a href="/admin/accounts/vendorprofile/">approve vendors</a>, <a href="/admin/catalog/product/">moderate products</a>, and <a href="/admin/commerce/dispute/">manage disputes</a>.</p>
+<pre id="stats" class="chart-wrap" style="white-space:pre-wrap;"></pre>
+{% endblock %}
+{% block scripts %}
+<script>
+  fetch("/api/platform/stats/", { credentials: "same-origin" })
+    .then((r) => r.json())
+    .then((d) => {
+      document.getElementById("stats").textContent = JSON.stringify(d, null, 2);
+    })
+    .catch(() => {
+      document.getElementById("stats").textContent = "Unable to load stats.";
+    });
+</script>
+{% endblock %}

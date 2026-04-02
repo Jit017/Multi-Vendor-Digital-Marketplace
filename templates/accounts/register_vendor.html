@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Vendor registration{% endblock %}
+{% block content %}
+<h1>Vendor registration</h1>
+<p>We will create a Stripe Connect Express account for payouts. Admin approval is required before your products go live.</p>
+<form method="post" class="form-card">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Continue to Stripe onboarding</button>
+</form>
+{% endblock %}

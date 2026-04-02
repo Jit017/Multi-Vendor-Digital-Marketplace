@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Vendor dashboard{% endblock %}
+{% block content %}
+<h1>Vendor dashboard</h1>
+<div class="vendor-panel">
+  <p><strong>{{ vendor_profile.business_name }}</strong></p>
+  <p>Approval: <strong>{{ vendor_profile.get_approval_status_display }}</strong></p>
+  <p>Stripe Connect: {% if vendor_profile.stripe_account_id %}linked{% else %}not linked{% endif %}</p>
+  {% if not vendor_profile.can_sell %}
+    <p class="muted">Finish Stripe onboarding (Account → Sell) and wait for admin approval before submitting products for review.</p>
+    <p><a class="btn" href="{% url 'vendor_connect_refresh' %}">Resume Stripe onboarding</a></p>
+  {% endif %}
+  <p>
+    <a class="btn primary" href="{% url 'vendor_products' %}">Manage products</a>
+    <a class="btn" href="{% url 'vendor_analytics_page' %}">Analytics</a>
+  </p>
+</div>
+{% endblock %}

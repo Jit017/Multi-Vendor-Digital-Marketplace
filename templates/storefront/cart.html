@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Cart{% endblock %}
+{% block content %}
+{% csrf_token %}
+<h1>Shopping cart</h1>
+<div id="cart-root"></div>
+<p class="cart-actions">
+  <a class="btn primary" href="{% url 'checkout' %}">Checkout with Stripe</a>
+</p>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/marketplace.js' %}"></script>
+<script>initCartPage(document.getElementById('cart-root'));</script>
+{% endblock %}

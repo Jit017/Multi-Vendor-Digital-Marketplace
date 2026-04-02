@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Browse{% endblock %}
+{% block content %}
+<h1>Browse products</h1>
+<form id="filters" class="filters">
+  <input type="search" name="q" placeholder="Search title, description, tags">
+  <input type="number" name="min_price" placeholder="Min $" step="0.01">
+  <input type="number" name="max_price" placeholder="Max $" step="0.01">
+  <input type="number" name="min_rating" placeholder="Min rating" step="0.1" max="5">
+  <select name="sort">
+    <option value="">Sort</option>
+    <option value="bestselling">Best selling</option>
+    <option value="price_asc">Price ↑</option>
+    <option value="price_desc">Price ↓</option>
+    <option value="rating">Rating</option>
+  </select>
+  <select name="category" id="category-filter">
+    <option value="">All categories</option>
+  </select>
+  <button type="submit">Apply</button>
+</form>
+<div id="product-grid" class="product-grid"></div>
+<p id="list-status" class="muted"></p>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/marketplace.js' %}"></script>
+<script>
+  initProductList(document.getElementById('filters'), document.getElementById('product-grid'), document.getElementById('list-status'), document.getElementById('category-filter'));
+</script>
+{% endblock %}

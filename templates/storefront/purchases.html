@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Library{% endblock %}
+{% block content %}
+<h1>Your library</h1>
+<ul class="library-list">
+  {% for p in purchases %}
+    <li>
+      <strong>{{ p.product.title }}</strong>
+      — <a href="{% url 'download_product' p.product_id %}?token={{ p.download_token }}">Download</a>
+    </li>
+  {% empty %}
+    <li>No purchases yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Payment required{% endblock %}
+{% block content %}
+<h1>Payment required</h1>
+<p>You need to purchase <strong>{{ product.title }}</strong> before downloading.</p>
+<p><a class="btn primary" href="{% url 'product_detail' product.slug %}">View product</a></p>
+{% endblock %}

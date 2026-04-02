@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Vendor analytics{% endblock %}
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+{% endblock %}
+{% block content %}
+<h1>Sales analytics</h1>
+<p>
+  <a class="btn" href="/api/vendor/analytics/export_csv/">Export CSV</a>
+  <a class="btn" href="/api/vendor/analytics/export_pdf/">Export PDF</a>
+</p>
+<div id="metrics" class="vendor-panel"></div>
+<div class="chart-wrap">
+  <canvas id="chart-week" height="120"></canvas>
+</div>
+<div class="chart-wrap">
+  <canvas id="chart-month" height="120"></canvas>
+</div>
+<div class="chart-wrap">
+  <canvas id="chart-year" height="120"></canvas>
+</div>
+<div id="toast"></div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/vendor_analytics.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Vendor products{% endblock %}
+{% block content %}
+<h1>Your products</h1>
+<p>
+  <a class="btn" href="/api/products/export_csv/">Export CSV</a>
+  <label class="btn">Import CSV<input type="file" id="csv-import" accept=".csv" hidden></label>
+</p>
+<form id="create-product" class="form-card" enctype="multipart/form-data" style="max-width:36rem;margin-bottom:2rem;">
+  {% csrf_token %}
+  <h2>New product</h2>
+  <label>Title<input name="title" required></label>
+  <label>Description<textarea name="description" rows="3"></textarea></label>
+  <label>Price<input name="price" type="number" step="0.01" required></label>
+  <label>Status
+    <select name="status">
+      <option value="draft">Draft</option>
+      <option value="pending_review">Submit for review</option>
+    </select>
+  </label>
+  <label>Digital file (PDF, ZIP, MP3, MP4, ePUB)<input name="digital_file" type="file" required></label>
+  <label>Preview image<input name="preview_image" type="file" accept="image/*"></label>
+  <label>Sample file (optional)<input name="sample_file" type="file"></label>
+  <button type="submit" class="btn primary">Create</button>
+</form>
+<div id="product-table"></div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/vendor_products.js' %}"></script>
+{% endblock %}

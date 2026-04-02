@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home · Digital Marketplace{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Multi-vendor digital goods</h1>
+  <p>Purchase PDFs, audio, video, archives, and ePUBs from independent sellers.</p>
+  <a class="btn primary" href="{% url 'product_list' %}">Shop</a>
+</section>
+<h2>Popular</h2>
+<div class="product-grid">
+  {% for p in products %}
+    <article class="product-card">
+      {% if p.preview_image %}
+        <img src="{{ p.preview_image.url }}" alt="">
+      {% endif %}
+      <h3><a href="{% url 'product_detail' p.slug %}">{{ p.title }}</a></h3>
+      <p class="price">${{ p.price }}</p>
+      <p class="meta"><a href="{% url 'vendor_store' p.vendor_id %}">{{ p.vendor.username }}</a></p>
+    </article>
+  {% empty %}
+    <p>No products yet. Vendors can publish after admin approval.</p>
+  {% endfor %}
+</div>
+{% endblock %}
